@@ -25,7 +25,7 @@ export const property = {
   beds: '3 Beds',
   baths: ok('2.5'),             // confirmed: 2.5 baths
   sqft: tbd('Sq Ft'),           // ⚠️ confirm square footage
-  rent: '$2,625',
+  rent: '$2,599',
   rentSuffix: '/mo',
   rentNote: 'Starting at',
 
@@ -104,19 +104,40 @@ export const property = {
   // Availability — site plan legend + units.
   // ⚠️ Mark each unit available/leased and confirm which are open before go-live.
   availability: {
-    fullyLeased: true, // all units leased as of 06/11/2026 — shows waitlist
+    fullyLeased: false, // two units opened up 12/07/2026
     legend: [
+      { label: 'Available', swatch: '#22c55e' },
       { label: 'Leased', swatch: '#ef4444' },
       { label: 'Unit 1', swatch: '#f4c6d4' },
       { label: 'Unit 2 (3 bed)', swatch: '#bfe3ec' },
     ],
-    note: 'Every home is currently leased. Colors indicate floorplan type (Unit 1 / Unit 2).',
-    // Currently available units (green on the site plan). Update as units open up.
+    note: 'Two homes are now available. Click a highlighted unit on the site plan or tap Apply below to start an application.',
+    // Currently available units. Each gets a per-unit Zillow link + an overlay marker on the map.
+    // Map overlay positions are percentages relative to the site-plan image (top-left origin).
+    // If positions drift when the image is re-exported, nudge x/y/w/h in this file.
     units: [
-      // 4380 S 900 E #102 — leased 06/09/2026
-      // 4380 S 900 E #106 — leased 06/11/2026
-      // 4380 S 900 E #105 — leased 06/11/2026
-      // 4380 S 900 E #107 — leased 06/11/2026 (last unit; community fully leased)
+      {
+        unit: '4386 S 900 E #103',
+        beds: '3',
+        baths: '2.5',
+        sqft: 'TBD',
+        rent: '$2,599/mo',
+        status: 'available' as const,
+        availableDate: 'Now',
+        zillowUrl: 'https://www.zillow.com/apartments/millcreek-ut/quincy-townhomes/9M36W6/#udp-456698576',
+        mapOverlay: { x: 83, y: 40, w: 7.5, h: 13 }, // right strip, 2nd from top
+      },
+      {
+        unit: '4364 S 900 E #101',
+        beds: '3',
+        baths: '2.5',
+        sqft: 'TBD',
+        rent: '$2,599/mo',
+        status: 'available' as const,
+        availableDate: 'Dec 20, 2026',
+        zillowUrl: 'https://www.zillow.com/apartments/millcreek-ut/quincy-townhomes/9M36W6/#udp-455272523',
+        mapOverlay: { x: 65, y: 22.5, w: 6, h: 18 }, // top building, rightmost unit
+      },
     ],
     isPlaceholder: false,
   },
