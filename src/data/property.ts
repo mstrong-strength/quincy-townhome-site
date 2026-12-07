@@ -66,7 +66,8 @@ export const property = {
   ownerPays: ['Landscaping', 'Snow removal'],
   tenantPays: [
     { label: 'Electric', note: 'billed on usage' },
-    { label: 'Water / Sewer / Trash', amount: '$110/mo' },
+    { label: 'Water / Sewer / Trash', amount: '$115/mo' },
+    { label: 'Gigabit Internet', amount: '$79/mo', note: 'high-speed 1-Gig' },
     { label: 'Common Area Maintenance', amount: '$30/mo' },
     { label: 'Utility billing fee', amount: '$11/mo' },
     { label: 'Resident Benefits Package', amount: '$27/mo', note: 'credit building, identity protection, rewards' },
